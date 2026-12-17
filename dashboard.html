@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Dashboard — GreetingHub</title>
+  <meta name="description" content="Manage your saved GreetingHub cards, available credits, downloads, purchased templates, transactions, and account settings.">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand" aria-label="GreetingHub Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 36 36" fill="none">
+            <path d="M18.5 11.2A7.5 7.5 0 1 0 21 25.4V20h-4.5" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M22.5 10.5v15M29.5 10.5v15M22.5 18h7" stroke="#D5B16D" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M6.5 23.5c6.5 2.4 16.5-.2 23-6.5" stroke="#F07868" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Greeting<span>Hub</span></span>
+          <span class="brand-sub">Customer Dashboard</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="./templates.html">Templates</a>
+        <a href="./editor.html">Photo Editor</a>
+        <a href="./gif-maker.html">GIF Creator</a>
+        <a href="./pricing.html">Pricing</a>
+        <a href="./dashboard.html" aria-current="page">Dashboard</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="./editor.html" class="btn btn-primary btn-sm header-cta">Create Greeting</a>
+        <button id="menuToggle" class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobileDrawer" class="mobile-drawer" aria-label="Mobile Navigation">
+      <a href="./index.html">Home</a>
+      <a href="./templates.html">Templates</a>
+      <a href="./editor.html">Photo Editor</a>
+      <a href="./gif-maker.html">GIF Creator</a>
+      <a href="./pricing.html">Pricing &amp; Credits</a>
+      <a href="./admin.html">Admin Portal</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="legal-hero">
+      <div class="container" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:end; gap:16px;">
+        <div>
+          <span class="eyebrow">Personal Workspace</span>
+          <h1 id="dashWelcomeTitle" class="section-heading" style="margin-bottom:4px;">Welcome back, Aarav</h1>
+          <p class="section-lead">Manage your saved cards, downloads, credits, and account preferences.</p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <a href="./editor.html" class="btn btn-primary btn-sm">+ Create Greeting</a>
+          <a href="./gif-maker.html" class="btn btn-gold btn-sm">+ Create Animated GIF</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <!-- KPI Cards -->
+        <div class="dash-kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Available Credits</div>
+            <div id="kpiCredits" class="kpi-value">120</div>
+            <div class="kpi-sub"><a href="./pricing.html" style="color:var(--gold-600); font-weight:600;">Add credits &rarr;</a></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">My Designs</div>
+            <div id="kpiDesigns" class="kpi-value">2</div>
+            <div class="kpi-sub">Saved card drafts</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">My Downloads</div>
+            <div id="kpiDownloads" class="kpi-value">2</div>
+            <div class="kpi-sub">PNG, JPG &amp; GIF exports</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Purchased Suites</div>
+            <div id="kpiPurchased" class="kpi-value">2</div>
+            <div class="kpi-sub">Unlocked premium templates</div>
+          </div>
+        </div>
+
+        <!-- My Designs -->
+        <div class="card-panel" style="margin-bottom:24px;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:16px;">
+            <h2 style="font-family:var(--font-display); font-weight:400; margin:0;">My Designs</h2>
+            <a href="./editor.html" class="btn btn-secondary btn-sm">New Card</a>
+          </div>
+          <div id="myDesignsGrid" class="templates-grid"></div>
+        </div>
+
+        <div class="dash-two-col">
+          <!-- Left: Downloads + Transactions -->
+          <div style="display:grid; gap:24px;">
+            <div class="card-panel">
+              <h2 style="font-family:var(--font-display); font-weight:400; margin:0 0 12px;">My Downloads</h2>
+              <div class="data-table-wrap">
+                <table class="clean-table">
+                  <thead>
+                    <tr><th>File</th><th>Format</th><th>Size</th><th>Date</th></tr>
+                  </thead>
+                  <tbody id="downloadsTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card-panel">
+              <h2 style="font-family:var(--font-display); font-weight:400; margin:0 0 12px;">Transaction History</h2>
+              <div class="data-table-wrap">
+                <table class="clean-table">
+                  <thead>
+                    <tr><th>ID</th><th>Description</th><th>Amount</th><th>Status</th></tr>
+                  </thead>
+                  <tbody id="transactionsTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Purchased Templates + Account Settings -->
+          <div style="display:grid; gap:24px; align-content:start;">
+            <div class="card-panel">
+              <h2 style="font-family:var(--font-display); font-weight:400; margin:0 0 12px;">Purchased Templates</h2>
+              <div id="purchasedList" style="display:grid; gap:10px;"></div>
+            </div>
+
+            <div class="card-panel">
+              <h2 style="font-family:var(--font-display); font-weight:400; margin:0 0 14px;">Account Settings</h2>
+              <form id="accountSettingsForm">
+                <div class="field-group">
+                  <label class="field-label" for="accName">Display Name</label>
+                  <input id="accName" class="input-control" type="text" required>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="accEmail">Email Address</label>
+                  <input id="accEmail" class="input-control" type="email" required>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="accSig">Default Card Signature</label>
+                  <input id="accSig" class="input-control" type="text">
+                </div>
+                <button type="submit" class="btn btn-primary btn-sm">Save Settings</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top:0;">
+        <span>&copy; 2026&ndash;2027 GreetingHub.</span>
+        <span><a href="./index.html">Home</a> &middot; <a href="./templates.html">Templates</a> &middot; <a href="./admin.html">Admin Portal</a> &middot; <a href="./privacy.html">Privacy</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="mobile-bottom-nav" aria-label="Quick Mobile Navigation" style="grid-template-columns: repeat(4, minmax(0, 1fr));">
+    <a href="./index.html" class="bottom-nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"></path><path d="M5 10v10h14V10"></path></svg><span>Home</span></a>
+    <a href="./templates.html" class="bottom-nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect></svg><span>Templates</span></a>
+    <a href="./editor.html" class="bottom-nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"></rect><line x1="7" y1="15" x2="17" y2="15"></line></svg><span>Editor</span></a>
+    <a href="./dashboard.html" class="bottom-nav-item is-active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"></circle><path d="M4 20c1.5-4 14.5-4 16 0"></path></svg><span>Account</span></a>
+  </nav>
+
+  <script type="module" src="./js/dashboardApp.js"></script>
+</body>
+</html>

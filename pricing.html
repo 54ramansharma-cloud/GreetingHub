@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pricing &amp; Credits — GreetingHub</title>
+  <meta name="description" content="Start free on GreetingHub or top up celebration credits for Premium Wedding, Gala, and Heritage stationery suites.">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand" aria-label="GreetingHub Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 36 36" fill="none">
+            <path d="M18.5 11.2A7.5 7.5 0 1 0 21 25.4V20h-4.5" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M22.5 10.5v15M29.5 10.5v15M22.5 18h7" stroke="#D5B16D" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M6.5 23.5c6.5 2.4 16.5-.2 23-6.5" stroke="#F07868" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Greeting<span>Hub</span></span>
+          <span class="brand-sub">Celebration Studio</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="./templates.html">Templates</a>
+        <a href="./editor.html">Photo Editor</a>
+        <a href="./gif-maker.html">GIF Creator</a>
+        <a href="./pricing.html" aria-current="page">Pricing</a>
+        <a id="headerAuthLink" href="./auth.html">Login / Sign Up</a>
+      </nav>
+      <div class="header-actions">
+        <a href="./editor.html" class="btn btn-primary btn-sm header-cta">Create Greeting</a>
+        <button id="menuToggle" class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>
+        </button>
+      </div>
+    </div>
+    <nav id="mobileDrawer" class="mobile-drawer" aria-label="Mobile Navigation">
+      <a href="./index.html">Home</a>
+      <a href="./templates.html">Templates</a>
+      <a href="./editor.html">Photo Editor</a>
+      <a href="./gif-maker.html">GIF Creator</a>
+      <a href="./dashboard.html">Customer Dashboard</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="legal-hero">
+      <div class="container">
+        <span class="eyebrow">Simple, Transparent Pricing</span>
+        <h1 class="section-heading">Start free, unlock premium suites anytime</h1>
+        <p class="section-lead">Every user can design and export watermark-free cards and animated GIFs for free. Credits unlock specialty wedding, gala, and heritage suites.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="pricing-grid">
+          <article class="pricing-card">
+            <div>
+              <span class="tier-badge tier-badge-free">Free Forever</span>
+              <h2 style="font-family:var(--font-display); font-weight:400; margin:12px 0 4px;">Personal Starter</h2>
+              <div style="font-family:var(--font-display); font-size:2.3rem; color:var(--bg-navy);">$0</div>
+              <p style="font-size:0.9rem; color:var(--ink-muted);">All Free templates, full Photo Editor &amp; GIF Creator access.</p>
+              <ul style="padding-left:18px; color:var(--ink-secondary); font-size:0.9rem; display:grid; gap:6px;">
+                <li>11 Free handcrafted card templates</li>
+                <li>Unlimited Photo-to-GIF exports</li>
+                <li>No watermarks, no sign-up required</li>
+              </ul>
+            </div>
+            <a href="./editor.html" class="btn btn-secondary">Start Creating Free</a>
+          </article>
+
+          <article class="pricing-card is-featured">
+            <div>
+              <span class="tier-badge tier-badge-premium">Most Popular</span>
+              <h2 style="font-family:var(--font-display); font-weight:400; margin:12px 0 4px;">Celebration Pack</h2>
+              <div style="font-family:var(--font-display); font-size:2.3rem; color:var(--bg-navy);">$9</div>
+              <p style="font-size:0.9rem; color:var(--ink-muted);">250 Credits added to your GreetingHub account for premium suites.</p>
+              <ul style="padding-left:18px; color:var(--ink-secondary); font-size:0.9rem; display:grid; gap:6px;">
+                <li>250 GreetingHub Credits</li>
+                <li>Unlock Wedding &amp; Gala suites</li>
+                <li>Saved designs &amp; download history</li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-primary" data-buy-pack="Celebration Pack (+250 Credits)|250|$9.00">Add 250 Credits ($9)</button>
+          </article>
+
+          <article class="pricing-card">
+            <div>
+              <span class="tier-badge tier-badge-free">Pro &amp; Teams</span>
+              <h2 style="font-family:var(--font-display); font-weight:400; margin:12px 0 4px;">Studio Annual</h2>
+              <div style="font-family:var(--font-display); font-size:2.3rem; color:var(--bg-navy);">$29</div>
+              <p style="font-size:0.9rem; color:var(--ink-muted);">1,000 Credits for event planners, studios, and corporate greetings.</p>
+              <ul style="padding-left:18px; color:var(--ink-secondary); font-size:0.9rem; display:grid; gap:6px;">
+                <li>1,000 GreetingHub Credits</li>
+                <li>All Premium &amp; Cultural editions</li>
+                <li>Priority customer support</li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-gold" data-buy-pack="Studio Annual (+1,000 Credits)|1000|$29.00">Add 1,000 Credits ($29)</button>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top:0;">
+        <span>&copy; 2026&ndash;2027 GreetingHub.</span>
+        <span><a href="./index.html">Home</a> &middot; <a href="./dashboard.html">Dashboard</a> &middot; <a href="./privacy.html">Privacy</a> &middot; <a href="./contact.html">Contact</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="mobile-bottom-nav" aria-label="Quick Mobile Navigation" style="grid-template-columns: repeat(4, minmax(0, 1fr));">
+    <a href="./index.html" class="bottom-nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"></path><path d="M5 10v10h14V10"></path></svg><span>Home</span></a>
+    <a href="./templates.html" class="bottom-nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect></svg><span>Templates</span></a>
+    <a href="./editor.html" class="bottom-nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"></rect><line x1="7" y1="15" x2="17" y2="15"></line></svg><span>Editor</span></a>
+    <a href="./gif-maker.html" class="bottom-nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg><span>GIF Maker</span></a>
+  </nav>
+
+  <script type="module">
+    import { initSharedNav, showSharedToast } from './js/sharedUI.js';
+    import { addCreditsOrPurchase } from './js/store.js';
+    initSharedNav();
+    document.querySelectorAll('[data-buy-pack]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const [label, cr, amt] = btn.dataset.buyPack.split('|');
+        const store = addCreditsOrPurchase(label, Number(cr), amt);
+        showSharedToast(`Added ${cr} credits! Balance: ${store.user.credits} credits.`);
+        initSharedNav();
+      });
+    });
+  </script>
+</body>
+</html>

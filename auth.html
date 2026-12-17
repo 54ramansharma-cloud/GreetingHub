@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login &amp; Sign Up — GreetingHub</title>
+  <meta name="description" content="Sign in to your GreetingHub Customer Dashboard to manage saved greeting cards, downloads, credits, and account settings.">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand" aria-label="GreetingHub Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 36 36" fill="none">
+            <path d="M18.5 11.2A7.5 7.5 0 1 0 21 25.4V20h-4.5" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M22.5 10.5v15M29.5 10.5v15M22.5 18h7" stroke="#D5B16D" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M6.5 23.5c6.5 2.4 16.5-.2 23-6.5" stroke="#F07868" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Greeting<span>Hub</span></span>
+          <span class="brand-sub">Celebration Studio</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="./templates.html">Templates</a>
+        <a href="./editor.html">Photo Editor</a>
+        <a href="./gif-maker.html">GIF Creator</a>
+        <a href="./pricing.html">Pricing</a>
+      </nav>
+      <div class="header-actions">
+        <a href="./editor.html" class="btn btn-primary btn-sm header-cta">Create Greeting</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="auth-shell">
+      <span class="eyebrow">GreetingHub Account</span>
+      <h1 class="section-heading" style="font-size:1.85rem; margin-bottom:6px;">Welcome to GreetingHub</h1>
+      <p style="font-size:0.9rem; color:var(--ink-muted); margin:0 0 18px;">Sign in to access your saved designs, credits, and download history—or jump right into creating without an account.</p>
+
+      <div class="segmented-group" style="grid-template-columns:1fr 1fr; margin-bottom:18px;">
+        <button type="button" class="seg-btn is-active" data-auth-tab="login">Login</button>
+        <button type="button" class="seg-btn" data-auth-tab="signup">Sign Up</button>
+      </div>
+
+      <form id="authForm">
+        <div id="signupNameGroup" class="field-group" hidden>
+          <label class="field-label" for="authName">Full Name</label>
+          <input id="authName" class="input-control" type="text" placeholder="e.g. Aarav Mehta">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="authEmail">Email Address</label>
+          <input id="authEmail" class="input-control" type="email" required value="aarav@greetinghub.example">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="authPassword">Password</label>
+          <input id="authPassword" class="input-control" type="password" required minlength="6" value="greeting2027">
+        </div>
+        <button id="authSubmitBtn" type="submit" class="btn btn-primary" style="width:100%;">Sign In to Dashboard</button>
+      </form>
+
+      <div style="display:grid; gap:8px; margin-top:16px; padding-top:16px; border-top:1px solid var(--border-hairline);">
+        <a href="./dashboard.html" class="btn btn-secondary btn-sm">Continue to Customer Dashboard</a>
+        <a href="./admin.html" class="btn btn-ghost btn-sm">Open Admin Portal</a>
+      </div>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module">
+    import { loadStore, saveStore } from './js/store.js';
+    import { showSharedToast } from './js/sharedUI.js';
+
+    let mode = 'login';
+    document.querySelectorAll('[data-auth-tab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        mode = btn.dataset.authTab;
+        document.querySelectorAll('[data-auth-tab]').forEach(b => b.classList.toggle('is-active', b === btn));
+        document.getElementById('signupNameGroup').hidden = mode !== 'signup';
+        document.getElementById('authSubmitBtn').textContent = mode === 'signup' ? 'Create Free Account' : 'Sign In to Dashboard';
+      });
+    });
+
+    document.getElementById('authForm')?.addEventListener('submit', e => {
+      e.preventDefault();
+      const store = loadStore();
+      const email = document.getElementById('authEmail').value.trim();
+      const name = document.getElementById('authName').value.trim();
+      store.user.signedIn = true;
+      store.user.email = email || store.user.email;
+      if (mode === 'signup' && name) store.user.name = name;
+      saveStore(store);
+      showSharedToast('Signed in! Opening your Dashboard...');
+      setTimeout(() => { window.location.href = './dashboard.html'; }, 500);
+    });
+  </script>
+</body>
+</html>

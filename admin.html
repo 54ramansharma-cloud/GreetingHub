@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Portal — GreetingHub</title>
+  <meta name="description" content="GreetingHub executive admin console for template catalog management, analytics charts, orders, and platform settings.">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <header class="site-header" style="background:var(--bg-navy); border-bottom-color:rgba(255,255,255,0.12); color:#fff;">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand" aria-label="GreetingHub Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 36 36" fill="none">
+            <path d="M18.5 11.2A7.5 7.5 0 1 0 21 25.4V20h-4.5" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M22.5 10.5v15M29.5 10.5v15M22.5 18h7" stroke="#D5B16D" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M6.5 23.5c6.5 2.4 16.5-.2 23-6.5" stroke="#F07868" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name" style="color:#fff;">Greeting<span>Hub</span></span>
+          <span class="brand-sub" style="color:#C2C9D6;">Admin Console</span>
+        </span>
+      </a>
+
+      <div class="header-actions">
+        <a href="./dashboard.html" class="btn btn-gold btn-sm header-cta">Customer View</a>
+        <button id="adminMenuBtn" class="menu-toggle" type="button" aria-label="Toggle admin sidebar" aria-expanded="false" style="color:var(--bg-navy);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="admin-shell">
+    <!-- Left Admin Navigation Sidebar -->
+    <aside id="adminSidebar" class="admin-sidebar" aria-label="Admin Navigation">
+      <div style="font-size:0.72rem; text-transform:uppercase; letter-spacing:0.12em; color:#C2C9D6; padding:0 12px 10px;">Management</div>
+      <button type="button" class="admin-nav-btn is-active" data-admin-section="overview">Overview &amp; Charts</button>
+      <button type="button" class="admin-nav-btn" data-admin-section="templates">Templates (16)</button>
+      <button type="button" class="admin-nav-btn" data-admin-section="orders">Orders &amp; Credits</button>
+      <button type="button" class="admin-nav-btn" data-admin-section="settings">Platform Settings</button>
+      <div style="border-top:1px solid rgba(255,255,255,0.12); margin:16px 0; padding-top:14px;">
+        <a href="./index.html" class="admin-nav-btn" style="display:block;">&larr; Public Site</a>
+      </div>
+    </aside>
+
+    <!-- Main Admin Workspace -->
+    <main class="admin-main">
+      <!-- Overview & Charts -->
+      <section data-admin-panel="overview">
+        <div class="section-header-row" style="margin-bottom:20px;">
+          <div>
+            <span class="eyebrow">Executive Summary</span>
+            <h1 class="section-heading" style="margin-bottom:4px;">Platform Overview</h1>
+          </div>
+          <a href="./editor.html" class="btn btn-primary btn-sm">Launch Editor</a>
+        </div>
+
+        <div class="dash-kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Greetings Created</div>
+            <div class="kpi-value">14,820</div>
+            <div class="kpi-sub">+18% this week</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Animated GIF Exports</div>
+            <div class="kpi-value">4,915</div>
+            <div class="kpi-sub">100% browser-local</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Active Templates</div>
+            <div id="adminTplCount" class="kpi-value">16</div>
+            <div class="kpi-sub">Across 7 occasions</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Suite Revenue</div>
+            <div class="kpi-value">$3,420</div>
+            <div class="kpi-sub">Credits &amp; Premium unlocks</div>
+          </div>
+        </div>
+
+        <div class="dash-two-col">
+          <div class="card-panel">
+            <h2 style="font-family:var(--font-display); font-weight:400; margin:0 0 12px;">Weekly Greeting Creations</h2>
+            <canvas id="adminBarChart" width="560" height="240" style="width:100%; height:auto;"></canvas>
+          </div>
+          <div class="card-panel">
+            <h2 style="font-family:var(--font-display); font-weight:400; margin:0 0 12px;">Creations by Occasion</h2>
+            <canvas id="adminDonutChart" width="320" height="240" style="width:100%; max-width:300px; margin:0 auto;"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- Templates Catalog Table -->
+      <section data-admin-panel="templates" hidden>
+        <div class="section-header-row" style="margin-bottom:18px;">
+          <div>
+            <span class="eyebrow">Catalog Control</span>
+            <h2 class="section-heading" style="margin-bottom:4px;">Templates Management</h2>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <select id="adminOccFilter" class="select-control" style="width:auto;">
+              <option value="All">All Occasions</option>
+              <option value="New Year">New Year</option>
+              <option value="Birthday">Birthday</option>
+              <option value="Wedding">Wedding</option>
+              <option value="Love">Love</option>
+              <option value="Festivals">Festivals</option>
+              <option value="Party &amp; Events">Party &amp; Events</option>
+              <option value="Travel &amp; Tour">Travel &amp; Tour</option>
+            </select>
+            <input id="adminTplSearch" class="input-control" type="search" placeholder="Filter templates..." style="width:180px;">
+          </div>
+        </div>
+
+        <div class="card-panel">
+          <div class="data-table-wrap">
+            <table class="clean-table">
+              <thead>
+                <tr><th>Template</th><th>Occasion</th><th>Tier</th><th>Action</th></tr>
+              </thead>
+              <tbody id="adminTplTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Orders -->
+      <section data-admin-panel="orders" hidden>
+        <span class="eyebrow">Billing &amp; Credits</span>
+        <h2 class="section-heading">Recent Orders</h2>
+        <div class="card-panel">
+          <div class="data-table-wrap">
+            <table class="clean-table">
+              <thead>
+                <tr><th>Order ID</th><th>Customer</th><th>Item</th><th>Amount</th><th>Status</th><th>Action</th></tr>
+              </thead>
+              <tbody id="adminOrdersTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Settings -->
+      <section data-admin-panel="settings" hidden>
+        <span class="eyebrow">Configuration</span>
+        <h2 class="section-heading">Platform Settings</h2>
+        <div class="card-panel" style="max-width:540px;">
+          <form id="adminSettingsForm">
+            <div class="field-group">
+              <label class="field-label" for="admSiteTitle">Platform Title</label>
+              <input id="admSiteTitle" class="input-control" type="text">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="admFeaturedOcc">Featured Occasion</label>
+              <select id="admFeaturedOcc" class="select-control">
+                <option value="New Year">New Year 2027</option>
+                <option value="Birthday">Birthday</option>
+                <option value="Wedding">Wedding</option>
+                <option value="Festivals">Festivals</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="check-pill"><input id="admAllowGuest" type="checkbox"> Allow Guest PNG/JPG/GIF Exports</label>
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm">Save Admin Settings</button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./js/adminApp.js"></script>
+</body>
+</html>

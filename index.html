@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GreetingHub — Personalized Greeting Cards, Invitations &amp; Animated GIFs</title>
+  <meta name="description" content="Make every moment worth remembering. Create personalized greeting cards, wedding &amp; birthday invitations, and animated GIFs for every celebration on GreetingHub.">
+
+  <meta property="og:title" content="GreetingHub — Make Every Moment Worth Remembering">
+  <meta property="og:description" content="Create beautiful personalized greetings, invitations and animated GIFs for every celebration.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png">
+  <link rel="shortcut icon" href="./assets/favicon-32x32.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Serif+Display:ital@0;1&family=Great+Vibes&family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Rozha+One&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand" aria-label="GreetingHub Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 36 36" fill="none">
+            <path d="M18.5 11.2A7.5 7.5 0 1 0 21 25.4V20h-4.5" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M22.5 10.5v15M29.5 10.5v15M22.5 18h7" stroke="#D5B16D" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M6.5 23.5c6.5 2.4 16.5-.2 23-6.5" stroke="#F07868" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Greeting<span>Hub</span></span>
+          <span class="brand-sub">Celebration Studio</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <div class="nav-dropdown" id="categoriesDropdown">
+          <button type="button" class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">
+            Categories
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="nav-dropdown-menu" role="menu">
+            <a href="./templates.html?category=Birthday">Birthday</a>
+            <a href="./templates.html?category=Wedding">Wedding</a>
+            <a href="./templates.html?category=Love">Love</a>
+            <a href="./templates.html?category=Festivals">Festivals</a>
+            <a href="./templates.html?category=New%20Year">New Year 2027</a>
+            <a href="./templates.html?category=Party%20%26%20Events">Party &amp; Events</a>
+            <a href="./templates.html?category=Travel%20%26%20Tour">Travel &amp; Tour</a>
+          </div>
+        </div>
+        <a href="./templates.html">Templates</a>
+        <a href="./gif-maker.html">GIF Creator</a>
+        <a href="./pricing.html">Pricing</a>
+        <a id="headerAuthLink" href="./auth.html">Login / Sign Up</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="./editor.html" class="btn btn-primary btn-sm header-cta">Create Your Greeting</a>
+        <button id="menuToggle" class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobileDrawer" class="mobile-drawer" aria-label="Mobile Navigation">
+      <a href="./templates.html">Template Gallery</a>
+      <a href="./editor.html">Photo Card Editor</a>
+      <a href="./gif-maker.html">GIF Creator</a>
+      <a href="./pricing.html">Pricing &amp; Credits</a>
+      <a href="./dashboard.html">Customer Dashboard</a>
+      <a href="./admin.html">Admin Portal</a>
+      <a href="./auth.html">Login / Sign Up</a>
+      <a href="./contact.html">Contact &amp; Help</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <canvas id="heroConfettiCanvas" class="hero-confetti-canvas" aria-hidden="true"></canvas>
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-year-lockup">
+            <span class="hero-year-numeral">2027</span>
+            <span class="hero-year-caption">Bespoke Cards &amp; Animated GIFs</span>
+          </div>
+
+          <h1 class="hero-title">
+            Make Every Moment <em>Worth Remembering.</em>
+          </h1>
+
+          <p class="hero-copy">
+            Create beautiful personalized greetings, invitations and animated GIFs for every celebration. Add your favorite photo, customize typography, and export print-ready or WhatsApp-ready designs directly in your browser.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="./editor.html" class="btn btn-primary btn-lg">Create Your Greeting</a>
+            <a href="./templates.html" class="btn btn-secondary btn-lg">Explore Templates</a>
+            <a href="./gif-maker.html" class="btn btn-gold btn-lg">Photo to GIF</a>
+          </div>
+
+          <div class="hero-trust-notes">
+            <span class="hero-trust-item"><span class="hero-trust-dot"></span>Free &amp; Premium handcrafted designs</span>
+            <span class="hero-trust-item"><span class="hero-trust-dot"></span>100% browser-local photo privacy</span>
+            <span class="hero-trust-item"><span class="hero-trust-dot"></span>Instant PNG, JPG &amp; animated GIF</span>
+          </div>
+        </div>
+
+        <!-- Original Greeting Collage -->
+        <div class="hero-collage-grid" aria-label="Original GreetingHub design collage">
+          <a href="./editor.html?template=premium-gold" class="collage-slot">
+            <canvas id="collageCard1" width="450" height="600" aria-label="New Year 2027 greeting design"></canvas>
+            <div class="collage-slot-caption"><span>New Year 2027</span><span>Free</span></div>
+          </a>
+          <a href="./editor.html?template=wedding-ivory-crest" class="collage-slot">
+            <canvas id="collageCard2" width="450" height="600" aria-label="Wedding botanical invitation design"></canvas>
+            <div class="collage-slot-caption"><span>Wedding Suite</span><span>$6</span></div>
+          </a>
+          <a href="./editor.html?template=birthday-confetti" class="collage-slot">
+            <canvas id="collageCard3" width="450" height="600" aria-label="Birthday coral greeting design"></canvas>
+            <div class="collage-slot-caption"><span>Birthday</span><span>Free</span></div>
+          </a>
+          <a href="./editor.html?template=love-letter-keepsake" class="collage-slot">
+            <canvas id="collageCard4" width="450" height="600" aria-label="Love keepsake greeting design"></canvas>
+            <div class="collage-slot-caption"><span>Love Note</span><span>Free</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Studio Highlights Slideshow -->
+    <section id="showcase-slideshow" class="slideshow-section" aria-label="Studio Highlights Slideshow">
+      <div class="container">
+        <div class="section-header-row" style="margin-bottom: 22px;">
+          <div>
+            <span class="eyebrow">Studio Highlights</span>
+            <h2 class="section-heading">See what you can create on GreetingHub</h2>
+            <p class="section-lead">Preview animated Photo-to-GIF greetings, multi-photo reels, and print-ready stationery cards.</p>
+          </div>
+          <a href="./gif-maker.html" class="btn btn-gold btn-sm">Open GIF Creator &rarr;</a>
+        </div>
+
+        <div class="slideshow-shell">
+          <div class="slideshow-stage">
+            <canvas id="slideshowCanvas" width="600" height="800" aria-label="Animated slideshow showcase preview"></canvas>
+          </div>
+
+          <div>
+            <span id="slideBadge" class="template-category">Animated Photo GIF</span>
+            <h3 id="slideTitle" class="section-heading" style="font-size: clamp(1.4rem, 2.3vw, 1.95rem); margin-top: 8px;">Fireworks &amp; Golden Sparkle Photo GIF</h3>
+            <p id="slideDesc" class="section-lead" style="margin-bottom: 18px;">
+              Turn any family or couple photo into a real looping .gif with bursting fireworks, twinkling edges, and custom 2027 wishes.
+            </p>
+
+            <div class="slideshow-controls">
+              <a id="slideTryBtn" href="./gif-maker.html?demo=midnight-fireworks-family" class="btn btn-primary">Try This Creation</a>
+              <button id="slidePrevBtn" type="button" class="btn btn-secondary btn-sm" aria-label="Previous slide">&larr; Prev</button>
+              <button id="slideNextBtn" type="button" class="btn btn-secondary btn-sm" aria-label="Next slide">Next &rarr;</button>
+              <button id="slidePlayBtn" type="button" class="btn btn-ghost btn-sm">Pause</button>
+            </div>
+
+            <div id="slidePills" class="slideshow-dots" role="tablist" aria-label="Showcase slides"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Categories (Editorial Bento Layout) -->
+    <section id="categories" class="section">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <span class="eyebrow">Curated Occasions</span>
+            <h2 class="section-heading">Featured Categories</h2>
+            <p class="section-lead">Original stationery and digital celebration collections tailored for life’s milestones.</p>
+          </div>
+          <a href="./templates.html" class="btn btn-secondary btn-sm">View All Templates &rarr;</a>
+        </div>
+
+        <div id="featuredCategoriesGrid" class="editorial-categories"></div>
+      </div>
+    </section>
+
+    <!-- Trending Designs -->
+    <section id="templates" class="section section-alt">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <span class="eyebrow">Trending Designs</span>
+            <h2 class="section-heading">Handcrafted Free &amp; Premium Editions</h2>
+            <p class="section-lead">Preview any card up close or open it straight in our Photo Editor to add your own portrait and message.</p>
+          </div>
+
+          <div class="filter-pills" role="group" aria-label="Filter trending templates">
+            <button type="button" class="filter-pill is-active" data-category-filter="All">All Featured</button>
+            <button type="button" class="filter-pill" data-category-filter="New Year">New Year 2027</button>
+            <button type="button" class="filter-pill" data-category-filter="Birthday">Birthday</button>
+            <button type="button" class="filter-pill" data-category-filter="Wedding">Wedding</button>
+            <button type="button" class="filter-pill" data-category-filter="Love">Love</button>
+            <button type="button" class="filter-pill" data-category-filter="Festivals">Festivals</button>
+          </div>
+        </div>
+
+        <div id="templatesGrid" class="templates-grid"></div>
+      </div>
+    </section>
+
+    <!-- Finished Greeting Examples -->
+    <section id="examples" class="section">
+      <div class="container">
+        <div>
+          <span class="eyebrow">Real Moments</span>
+          <h2 class="section-heading">Finished greeting card examples</h2>
+          <p class="section-lead">See how personal photos, refined fonts, and warm signatures look inside finished designs.</p>
+        </div>
+        <div id="examplesGrid" class="examples-grid" style="margin-top: 30px;"></div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="section section-alt">
+      <div class="container">
+        <span class="eyebrow">Simple Three-Step Workflow</span>
+        <h2 class="section-heading">How It Works</h2>
+        <p class="section-lead">Designed for effortless editing on mobile phones, tablets, and desktop browsers.</p>
+
+        <div class="steps-grid">
+          <div class="step-item">
+            <div class="step-num">01</div>
+            <h3>Choose an Occasion.</h3>
+            <p>Browse Birthday, Wedding, Love, Festivals, New Year 2027, Party invitations, or Travel keepsakes.</p>
+          </div>
+
+          <div class="step-item">
+            <div class="step-num">02</div>
+            <h3>Personalize Your Design.</h3>
+            <p>Upload your photo locally, crop and position it smoothly, write custom wishes, and refine typography.</p>
+          </div>
+
+          <div class="step-item">
+            <div class="step-num">03</div>
+            <h3>Download and Share.</h3>
+            <p>Save crisp high-resolution PNG, JPG, or animated GIF files and send immediately via WhatsApp or social share.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Quick Preview Modal -->
+  <div id="tplPreviewModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="tplPreviewTitle" aria-hidden="true">
+    <div class="modal-dialog" style="max-width: 480px;">
+      <div class="modal-header">
+        <div>
+          <span id="tplPreviewBadge" class="tier-badge tier-badge-free">Free</span>
+          <h3 id="tplPreviewTitle" class="modal-title" style="margin-top: 4px;">Template Preview</h3>
+        </div>
+        <button id="tplPreviewClose" type="button" class="btn btn-ghost btn-sm" aria-label="Close preview">&times;</button>
+      </div>
+      <div style="display:flex; justify-content:center; background:#ECE6DC; padding:12px; border-radius:8px;">
+        <canvas id="tplPreviewCanvas" width="600" height="800" style="max-width:300px; width:100%; border-radius:5px; box-shadow:var(--shadow-card);"></canvas>
+      </div>
+      <p id="tplPreviewDesc" style="font-size:0.88rem; color:var(--ink-secondary); margin:12px 0 16px;"></p>
+      <div class="modal-footer">
+        <button id="tplPreviewCancel" type="button" class="btn btn-secondary btn-sm">Close</button>
+        <a id="tplPreviewCustomize" href="./editor.html" class="btn btn-primary btn-sm">Customize in Editor</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));">
+        <div>
+          <a href="./index.html" class="brand" style="color: #fff;">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 36 36" fill="none">
+                <path d="M18.5 11.2A7.5 7.5 0 1 0 21 25.4V20h-4.5" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M22.5 10.5v15M29.5 10.5v15M22.5 18h7" stroke="#D5B16D" stroke-width="2.6" stroke-linecap="round"/>
+                <path d="M6.5 23.5c6.5 2.4 16.5-.2 23-6.5" stroke="#F07868" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="brand-text">
+              <span class="brand-name" style="color: #fff;">Greeting<span style="color:#D5B16D;">Hub</span></span>
+              <span class="brand-sub" style="color: #C2C9D6;">Celebration Studio</span>
+            </span>
+          </a>
+          <p class="footer-brand-desc">
+            Make every moment worth remembering. Free and premium personalized greeting cards, invitations, and animated GIFs processed locally for your privacy.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">Create</h3>
+          <ul class="footer-links">
+            <li><a href="./templates.html">Template Gallery</a></li>
+            <li><a href="./editor.html">Photo Card Editor</a></li>
+            <li><a href="./gif-maker.html">Animated GIF Creator</a></li>
+            <li><a href="./pricing.html">Pricing &amp; Credits</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">Account</h3>
+          <ul class="footer-links">
+            <li><a href="./dashboard.html">Customer Dashboard</a></li>
+            <li><a href="./admin.html">Admin Dashboard</a></li>
+            <li><a href="./auth.html">Login / Sign Up</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">Company</h3>
+          <ul class="footer-links">
+            <li><a href="./privacy.html">Privacy Policy</a></li>
+            <li><a href="./terms.html">Terms of Use</a></li>
+            <li><a href="./contact.html">Contact &amp; Support</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026&ndash;2027 GreetingHub. Crafted for celebrations worldwide.</span>
+        <span>All photo processing runs locally in your browser.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-bottom-nav" aria-label="Quick Mobile Navigation" style="grid-template-columns: repeat(4, minmax(0, 1fr));">
+    <a href="./index.html" class="bottom-nav-item is-active">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"></path><path d="M5 10v10h14V10"></path></svg>
+      <span>Home</span>
+    </a>
+    <a href="./templates.html" class="bottom-nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect></svg>
+      <span>Templates</span>
+    </a>
+    <a href="./editor.html" class="bottom-nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><line x1="7" y1="15" x2="17" y2="15"></line></svg>
+      <span>Editor</span>
+    </a>
+    <a href="./gif-maker.html" class="bottom-nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+      <span>GIF Maker</span>
+    </a>
+  </nav>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
